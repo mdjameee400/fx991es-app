@@ -160,6 +160,8 @@ flowchart LR
 ```text
 .
 ├── README.md
+├── releases/
+│   └── fx991es-app.apk                 # Ready-to-install signed Android APK
 ├── docs/
 │   └── assets/
 │       ├── fx991es-hero.svg            # Animated 3D calculator studio banner
