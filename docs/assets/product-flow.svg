@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 240" width="1120" height="240" role="img" aria-label="On-device private calculation and persistence flow">
+  <defs>
+    <linearGradient id="flowBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#11151E"/>
+      <stop offset="100%" stop-color="#090B10"/>
+    </linearGradient>
+    <style>
+      .node-title { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-weight: 800; font-size: 13.5px; fill: #F8FAFC; }
+      .node-sub { font-family: 'JetBrains Mono', 'Consolas', monospace; font-size: 10.5px; fill: #94A3B8; }
+      .step-num { font-family: 'JetBrains Mono', 'Consolas', monospace; font-weight: 800; font-size: 10px; fill: #38BDF8; }
+    </style>
+  </defs>
+
+  <rect width="1120" height="240" rx="16" fill="url(#flowBg)" stroke="#FFFFFF" stroke-opacity="0.1"/>
+  <text x="560" y="32" text-anchor="middle" fill="#86EFAC" font-size="11.5" font-weight="700" font-family="monospace">
+    STRICTLY ON-DEVICE PIPELINE • ZERO NETWORK CALLS • ZERO CLOUD TELEMETRY
+  </text>
+
+  <!-- Connector Paths -->
+  <path id="p1" d="M 212 125 L 252 125" stroke="#38BDF8" stroke-width="2" stroke-opacity="0.45" fill="none"/>
+  <path id="p2" d="M 432 125 L 472 125" stroke="#38BDF8" stroke-width="2" stroke-opacity="0.45" fill="none"/>
+  <path id="p3" d="M 652 125 L 692 125" stroke="#F5C84C" stroke-width="2" stroke-opacity="0.45" fill="none"/>
+  <path id="p4" d="M 872 125 L 912 125" stroke="#86EFAC" stroke-width="2" stroke-opacity="0.45" fill="none"/>
+
+  <!-- Animated Data Pulses -->
+  <circle r="4" fill="#38BDF8">
+    <animateMotion dur="1.4s" repeatCount="indefinite" path="M 212 125 L 252 125"/>
+  </circle>
+  <circle r="4" fill="#38BDF8">
+    <animateMotion dur="1.4s" begin="0.3s" repeatCount="indefinite" path="M 432 125 L 472 125"/>
+  </circle>
+  <circle r="4" fill="#F5C84C">
+    <animateMotion dur="1.4s" begin="0.6s" repeatCount="indefinite" path="M 652 125 L 692 125"/>
+  </circle>
+  <circle r="4" fill="#86EFAC">
+    <animateMotion dur="1.4s" begin="0.9s" repeatCount="indefinite" path="M 872 125 L 912 125"/>
+  </circle>
+
+  <!-- Step 1 -->
+  <g transform="translate(32, 68)">
+    <rect width="180" height="114" rx="12" fill="#181D27" stroke="#38BDF8" stroke-opacity="0.45"/>
+    <text x="14" y="24" class="step-num">01 / TOUCH &amp; 3D</text>
+    <text x="14" y="48" class="node-title">3D Keycap &amp; Orbit</text>
+    <text x="14" y="70" class="node-sub">47 tactile Compose</text>
+    <text x="14" y="86" class="node-sub">keys + drag-to-tilt</text>
+    <text x="14" y="102" class="node-sub">graphicsLayer 3D</text>
+  </g>
+
+  <!-- Step 2 -->
+  <g transform="translate(252, 68)">
+    <rect width="180" height="114" rx="12" fill="#181D27" stroke="#38BDF8" stroke-opacity="0.45"/>
+    <text x="14" y="24" class="step-num">02 / STATE &amp; HAPTIC</text>
+    <text x="14" y="48" class="node-title">ViewModel &amp; PCM</text>
+    <text x="14" y="70" class="node-sub">SHIFT / ALPHA / STO</text>
+    <text x="14" y="86" class="node-sub">AudioTrack synth +</text>
+    <text x="14" y="102" class="node-sub">hardware Vibration</text>
+  </g>
+
+  <!-- Step 3 -->
+  <g transform="translate(472, 68)">
+    <rect width="180" height="114" rx="12" fill="#181D27" stroke="#F5C84C" stroke-opacity="0.45"/>
+    <text x="14" y="24" class="step-num" style="fill:#F5C84C">03 / PRIVATE PARSER</text>
+    <text x="14" y="48" class="node-title">Math Engine</text>
+    <text x="14" y="70" class="node-sub">Recursive-descent</text>
+    <text x="14" y="86" class="node-sub">Trig, Surds, Pol/Rec</text>
+    <text x="14" y="102" class="node-sub">SecureRandom Ran#</text>
+  </g>
+
+  <!-- Step 4 -->
+  <g transform="translate(692, 68)">
+    <rect width="180" height="114" rx="12" fill="#181D27" stroke="#F4729B" stroke-opacity="0.45"/>
+    <text x="14" y="24" class="step-num" style="fill:#F4729B">04 / CANVAS LCD</text>
+    <text x="14" y="48" class="node-title">Natural-V.P.A.M.</text>
+    <text x="14" y="70" class="node-sub">Stacked fractions &amp;</text>
+    <text x="14" y="86" class="node-sub">radical hooks (S⇔D)</text>
+    <text x="14" y="102" class="node-sub">D / R / G indicators</text>
+  </g>
+
+  <!-- Step 5 -->
+  <g transform="translate(912, 68)">
+    <rect width="180" height="114" rx="12" fill="#181D27" stroke="#86EFAC" stroke-opacity="0.45"/>
+    <text x="14" y="24" class="step-num" style="fill:#86EFAC">05 / LOCAL VAULT</text>
+    <text x="14" y="48" class="node-title">Room SQLite</text>
+    <text x="14" y="70" class="node-sub">History + A–F,X,Y,M</text>
+    <text x="14" y="86" class="node-sub">allowBackup = false</text>
+    <text x="14" y="102" class="node-sub">Zero internet perms</text>
+  </g>
+</svg>
