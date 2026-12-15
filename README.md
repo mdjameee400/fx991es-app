@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="docs/assets/hero.svg" alt="fx991es App: Private Offline Casio fx-991ES PLUS 2nd Edition 3D Scientific Calculator for Android" width="100%"/>
+<img src="docs/assets/fx991es-hero.svg" alt="fx991es App: Private Offline Casio fx-991ES PLUS 2nd Edition 3D Scientific Calculator for Android" width="100%"/>
 
 **Every equation solved. Every key private. Zero bytes leave your device.**
 
@@ -19,13 +19,14 @@
 
 ## 📲 Install App
 
-> **Direct Install & Preview Links**
-> - **Android Streaming Preview / Live Build:** [Launch fx991es App in Browser Emulator](https://ais-pre-hh2wuy6ww5subqnudfvkms-571614854155.asia-southeast1.run.app)
-> - **Install via APK (from GitHub Releases or AI Studio Export):** Download the signed `app-release.apk` (or generate via AI Studio **Settings → Build APK**) and install directly on Android 7.0+ (`minSdk 24`).
-> - **Install directly from source via USB/ADB:**
->   ```bash
->   ./gradlew installDebug
->   ```
+> **Direct Install & Build Options (Android 7.0+ / API 24–36)**
+> 1. **Download & Install APK on Phone:** Export or generate the signed APK via AI Studio (**Settings → Generate APK**) or build locally with `./gradlew assembleDebug`, copy `app/build/outputs/apk/debug/app-debug.apk` to your Android phone, tap to open, and allow **Install unknown apps** if prompted.
+> 2. **Live Streaming Preview:** [Open fx991es App Preview](https://ais-pre-hh2wuy6ww5subqnudfvkms-571614854155.asia-southeast1.run.app)
+> 3. **Direct USB / ADB Install:**
+>    ```bash
+>    ./gradlew assembleDebug
+>    adb install -r app/build/outputs/apk/debug/app-debug.apk
+>    ```
 
 | Requirement | Details |
 | --- | --- |
@@ -161,7 +162,7 @@ flowchart LR
 ├── README.md
 ├── docs/
 │   └── assets/
-│       ├── hero.svg                    # Animated 3D calculator studio banner
+│       ├── fx991es-hero.svg            # Animated 3D calculator studio banner
 │       └── product-flow.svg            # Animated on-device calculation pipeline
 └── app/
     └── src/

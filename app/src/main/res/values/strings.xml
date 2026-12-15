@@ -1,5 +1,5 @@
 <resources>
     <string name="app_name">fx991es App</string>
-    <string name="cd_calculator_chassis">SciCalc 3D fx-991ES PLUS 2nd Edition Scientific Calculator</string>
+    <string name="cd_calculator_chassis">fx991es App — fx-991ES PLUS 2nd Edition Scientific Calculator</string>
     <string name="cd_lcd_display">Natural Textbook LCD Display</string>
 </resources>
