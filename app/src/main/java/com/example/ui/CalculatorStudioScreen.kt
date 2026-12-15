@@ -2,8 +2,6 @@ package com.example.ui
 
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
-import androidx.compose.foundation.gestures.detectDragGestures
-import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -19,7 +17,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.example.ui.theme.AccentCyan
@@ -41,17 +38,6 @@ internal fun CalculatorStudioScreen(
                     colors = listOf(StudioBgTop, StudioBgMid, StudioBgDeep)
                 )
             )
-            .pointerInput(Unit) {
-                detectDragGestures { change, dragAmount ->
-                    change.consume()
-                    viewModel.updateOrbitDrag(dragAmount.x, dragAmount.y)
-                }
-            }
-            .pointerInput(Unit) {
-                detectTapGestures(
-                    onDoubleTap = { viewModel.resetCameraToFront() }
-                )
-            }
     ) {
         // Subtle studio atmospheric dot-grid & soft ambient halo
         Canvas(modifier = Modifier.fillMaxSize()) {

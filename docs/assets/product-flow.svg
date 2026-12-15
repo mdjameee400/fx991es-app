@@ -39,11 +39,11 @@
   <!-- Step 1 -->
   <g transform="translate(32, 68)">
     <rect width="180" height="114" rx="12" fill="#181D27" stroke="#38BDF8" stroke-opacity="0.45"/>
-    <text x="14" y="24" class="step-num">01 / TOUCH &amp; 3D</text>
-    <text x="14" y="48" class="node-title">3D Keycap &amp; Orbit</text>
+    <text x="14" y="24" class="step-num">01 / TOUCH &amp; KEYPAD</text>
+    <text x="14" y="48" class="node-title">Fixed Hardware Rig</text>
     <text x="14" y="70" class="node-sub">47 tactile Compose</text>
-    <text x="14" y="86" class="node-sub">keys + drag-to-tilt</text>
-    <text x="14" y="102" class="node-sub">graphicsLayer 3D</text>
+    <text x="14" y="86" class="node-sub">keys locked straight</text>
+    <text x="14" y="102" class="node-sub">for fast math input</text>
   </g>
 
   <!-- Step 2 -->

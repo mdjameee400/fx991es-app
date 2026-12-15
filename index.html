@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#080a0e" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'self'" />
   <meta name="description" content="fx991es App — Interactive 3D Casio fx-991ES PLUS (2nd Edition) Natural-V.P.A.M. Scientific Calculator" />
   <title>fx991es App — 3D Scientific Calculator</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23161922'/%3E%3Crect x='14' y='10' width='36' height='44' rx='6' fill='%23262a33' stroke='%2338bdf8' stroke-width='2'/%3E%3Crect x='19' y='16' width='26' height='12' rx='2' fill='%23dce6d5'/%3E%3Crect x='19' y='33' width='7' height='5' rx='1.5' fill='%237c8391'/%3E%3Crect x='28.5' y='33' width='7' height='5' rx='1.5' fill='%237c8391'/%3E%3Crect x='38' y='33' width='7' height='5' rx='1.5' fill='%239ac44d'/%3E%3Crect x='19' y='41' width='7' height='5' rx='1.5' fill='%237c8391'/%3E%3Crect x='28.5' y='41' width='7' height='5' rx='1.5' fill='%237c8391'/%3E%3Crect x='38' y='41' width='7' height='5' rx='1.5' fill='%23646a77'/%3E%3C/svg%3E" />
@@ -62,15 +63,11 @@
       justify-content: center;
       perspective: 1800px;
       overflow: hidden;
-      cursor: grab;
-      touch-action: none;
+      cursor: default;
+      touch-action: manipulation;
       background-image: radial-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px);
       background-size: 28px 28px;
       padding: 8px 12px;
-    }
-
-    .stage-area.dragging {
-      cursor: grabbing;
     }
 
     .stage-glow {
@@ -1003,17 +1000,10 @@
         }
       }
 
-      /* 2. INTERACTIVE 3D CAMERA RIG & DOUBLE-TAP RESET */
+      /* 2. FIXED STRAIGHT RESPONSIVE STAGE SCALING (NO TILT OR ORBIT) */
       const stageArea = document.getElementById('stageArea');
       const calcRig = document.getElementById('calcRig');
       const calcChassis = document.getElementById('calcChassis');
-      const chassisSpecular = document.getElementById('chassisSpecular');
-
-      let rot = { rx: 0, ry: 0, rz: 0 };
-      let isDragging = false;
-      let dragOrigin = { x: 0, y: 0 };
-      let dragStartRot = { rx: 0, ry: 0, rz: 0 };
-      let lastTapTime = 0;
 
       function computeStageScale() {
         const stageW = stageArea.clientWidth || window.innerWidth;
@@ -1027,75 +1017,8 @@
 
       function update3DTransform() {
         const s = computeStageScale();
-        calcRig.style.transform =
-          `scale(${s.toFixed(3)}) rotateX(${rot.rx.toFixed(2)}deg) rotateY(${rot.ry.toFixed(2)}deg) rotateZ(${rot.rz.toFixed(2)}deg)`;
-
-        const lightAngle = 128 + rot.ry * 1.45 - rot.rx * 1.1;
-        chassisSpecular.style.background =
-          `linear-gradient(${lightAngle}deg, rgba(255,255,255,0.15) 0%, rgba(255,255,255,0.025) 38%, rgba(255,255,255,0) 68%)`;
+        calcRig.style.transform = `scale(${s.toFixed(3)})`;
       }
-
-      function resetCameraToFront() {
-        calcRig.classList.remove('no-transition');
-        rot = { rx: 0, ry: 0, rz: 0 };
-        update3DTransform();
-      }
-
-      function onDragStart(clientX, clientY, target) {
-        if (target.closest('button') || target.closest('a')) return;
-        isDragging = true;
-        stageArea.classList.add('dragging');
-        calcRig.classList.add('no-transition');
-        dragOrigin = { x: clientX, y: clientY };
-        dragStartRot = { ...rot };
-      }
-
-      function onDragMove(clientX, clientY) {
-        if (!isDragging) return;
-        const dx = clientX - dragOrigin.x;
-        const dy = clientY - dragOrigin.y;
-        rot.ry = Math.max(-36, Math.min(36, dragStartRot.ry + dx * 0.25));
-        rot.rx = Math.max(-32, Math.min(32, dragStartRot.rx - dy * 0.25));
-        update3DTransform();
-      }
-
-      function onDragEnd() {
-        if (!isDragging) return;
-        isDragging = false;
-        stageArea.classList.remove('dragging');
-        calcRig.classList.remove('no-transition');
-      }
-
-      stageArea.addEventListener('dblclick', (e) => {
-        if (!e.target.closest('button') && !e.target.closest('a')) {
-          resetCameraToFront();
-        }
-      });
-
-      stageArea.addEventListener('mousedown', (e) => onDragStart(e.clientX, e.clientY, e.target));
-      window.addEventListener('mousemove', (e) => onDragMove(e.clientX, e.clientY));
-      window.addEventListener('mouseup', onDragEnd);
-
-      stageArea.addEventListener('touchstart', (e) => {
-        if (e.touches.length === 1) {
-          if (!e.target.closest('button') && !e.target.closest('a')) {
-            const now = Date.now();
-            if (now - lastTapTime < 280) {
-              resetCameraToFront();
-              lastTapTime = 0;
-              return;
-            }
-            lastTapTime = now;
-          }
-          onDragStart(e.touches[0].clientX, e.touches[0].clientY, e.target);
-        }
-      }, { passive: true });
-      window.addEventListener('touchmove', (e) => {
-        if (isDragging && e.touches.length === 1) {
-          onDragMove(e.touches[0].clientX, e.touches[0].clientY);
-        }
-      }, { passive: true });
-      window.addEventListener('touchend', onDragEnd);
 
       /* 3. CALCULATOR STATE & PRIVATE ON-DEVICE LOCALSTORAGE VAULT */
       const state = {
@@ -2555,7 +2478,24 @@
         'ArrowRight': 'RIGHT'
       };
 
+      document.addEventListener('contextmenu', (e) => e.preventDefault());
+      document.addEventListener('dragstart', (e) => e.preventDefault());
+      document.addEventListener('copy', (e) => e.preventDefault());
+
       window.addEventListener('keydown', (e) => {
+        const keyLower = (e.key || '').toLowerCase();
+        const mod = e.ctrlKey || e.metaKey;
+        const isDevToolsShortcut =
+          e.key === 'F12' ||
+          (mod && e.shiftKey && (keyLower === 'i' || keyLower === 'j' || keyLower === 'c' || keyLower === 'k')) ||
+          (mod && (keyLower === 'u' || keyLower === 's'));
+
+        if (isDevToolsShortcut) {
+          e.preventDefault();
+          e.stopPropagation();
+          return;
+        }
+
         if (e.repeat) return;
         if (e.ctrlKey || e.metaKey) return;
         if (e.key === 'Shift' || e.key === 'AltGraph') return;

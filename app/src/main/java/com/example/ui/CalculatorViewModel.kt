@@ -44,9 +44,6 @@ internal data class CalculatorUiState(
     val historyIdx: Int = -1,
     val soundEnabled: Boolean = true,
     val hapticEnabled: Boolean = true,
-    val rotX: Float = 0f,
-    val rotY: Float = 0f,
-    val rotZ: Float = 0f,
     val cursorVisible: Boolean = true
 )
 
@@ -98,18 +95,6 @@ internal class CalculatorViewModel(application: Application) : AndroidViewModel(
     fun formatDisplayExpression(expr: String): String = engine.formatDisplayExpression(expr)
 
     fun formatNumberOutput(num: Double): String = engine.formatNumberOutput(num)
-
-    fun updateOrbitDrag(deltaX: Float, deltaY: Float) {
-        _uiState.update { cur ->
-            val nextY = (cur.rotY + deltaX * 0.22f).coerceIn(-36f, 36f)
-            val nextX = (cur.rotX - deltaY * 0.22f).coerceIn(-32f, 32f)
-            cur.copy(rotX = nextX, rotY = nextY)
-        }
-    }
-
-    fun resetCameraToFront() {
-        _uiState.update { it.copy(rotX = 0f, rotY = 0f, rotZ = 0f) }
-    }
 
     fun onKeyAction(code: KeyCode) {
         val cur = _uiState.value

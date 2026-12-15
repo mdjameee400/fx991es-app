@@ -1,9 +1,6 @@
 package com.example.ui
 
-import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.animateDpAsState
-import androidx.compose.animation.core.animateFloatAsState
-import androidx.compose.animation.core.spring
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -39,7 +36,6 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shadow
-import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
@@ -112,22 +108,6 @@ internal fun CalculatorChassis3D(
     onKeyPress: (KeyCode) -> Unit,
     modifier: Modifier = Modifier
 ) {
-    val animRotX by animateFloatAsState(
-        targetValue = state.rotX,
-        animationSpec = spring(stiffness = Spring.StiffnessMediumLow, dampingRatio = Spring.DampingRatioNoBouncy),
-        label = "rotX"
-    )
-    val animRotY by animateFloatAsState(
-        targetValue = state.rotY,
-        animationSpec = spring(stiffness = Spring.StiffnessMediumLow, dampingRatio = Spring.DampingRatioNoBouncy),
-        label = "rotY"
-    )
-    val animRotZ by animateFloatAsState(
-        targetValue = state.rotZ,
-        animationSpec = spring(stiffness = Spring.StiffnessMediumLow, dampingRatio = Spring.DampingRatioNoBouncy),
-        label = "rotZ"
-    )
-
     val chassisDesc = stringResource(R.string.cd_calculator_chassis)
     val chassisShape = RoundedCornerShape(topStart = 26.dp, topEnd = 26.dp, bottomStart = 34.dp, bottomEnd = 34.dp)
 
@@ -135,12 +115,6 @@ internal fun CalculatorChassis3D(
         modifier = modifier
             .widthIn(max = 400.dp)
             .fillMaxWidth()
-            .graphicsLayer {
-                rotationX = animRotX
-                rotationY = animRotY
-                rotationZ = animRotZ
-                cameraDistance = 18f * density
-            }
             .semantics { contentDescription = chassisDesc }
     ) {
         // Extruded 3D chassis thickness layer
@@ -160,7 +134,7 @@ internal fun CalculatorChassis3D(
                 .background(Brush.verticalGradient(listOf(ChassisTop, ChassisMid, ChassisBottom)))
                 .border(1.dp, Color.White.copy(alpha = 0.17f), chassisShape)
                 .drawBehind {
-                    val rad = Math.toRadians((128.0 + animRotY * 1.4 - animRotX * 1.1))
+                    val rad = Math.toRadians(128.0)
                     val dx = cos(rad).toFloat() * size.width
                     val dy = sin(rad).toFloat() * size.height
                     drawRect(

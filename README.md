@@ -54,7 +54,7 @@ adb install -r releases/fx991es-app.apk
 | --- | --- |
 | **Calculate Immediately** | Launches powered **ON** with a backlit Natural-V.P.A.M. LCD, blinking cursor, and `D` (DEG) status indicator ready for input. |
 | **Exact Surds & `S⇔D`** | Enter `√(2) ÷ 2 + √(2) ÷ 3 =` to see the stacked exact radical **`5√2 / 6`**, then tap **`S⇔D`** to toggle to `1.178511302`. |
-| **3D Touch Orbit** | Drag anywhere on the dark studio backdrop to rotate the 3D sculpted calculator in space with real-time dynamic specular lighting; **double-tap** the backdrop to spring smoothly back to Front view. |
+| **Fixed Straight Layout** | Locked squarely front-facing with zero accidental tilting or shifting during fast multi-step calculations. |
 | **Angle & Mode Setup** | Tap **`MODE`** to open `1:COMP  2:STAT  3:EQN / 4:DEG  5:RAD  6:GRAD` directly on the LCD and switch between Degrees, Radians, and Gradians. |
 | **Private History & Memory** | Press **`▲` / `▼`** on the metallic `REPLAY` pad to recall previous equations saved in the local Room database, or use **`SHIFT` + `RCL` (`STO`)**, **`RCL`**, **`M+`**, and **`M−`**. |
 
@@ -81,7 +81,7 @@ adb install -r releases/fx991es-app.apk
 
 | Module | What it does |
 | --- | --- |
-| **3D Sculpted Chassis** | Interactive `graphicsLayer` 3D rig (`rotationX`, `rotationY`, `rotationZ`, `cameraDistance = 18f`) with dynamic specular sheen, Two-Way solar cell aesthetic, metallic `REPLAY` pad, and 47 physical-style keycaps. |
+| **Fixed Sculpted Chassis** | Straight-locked 3D hardware body with subtle depth shadow, studio sheen, Two-Way solar cell aesthetic, metallic `REPLAY` pad, and 47 physical-style keycaps. |
 | **Natural-V.P.A.M. LCD** | Custom Compose `Canvas` display supporting unpowered olive-grey OFF state, backlit olive-green ON state, top indicator boxes (`S`, `A`, `M`, `D/R/G`, `Math ▲`), blinking cursor, overflow indicator (`◄`), and exact fraction/surd rendering. |
 | **Math Expression Engine** | Pure-Kotlin tokenizer and recursive-descent parser evaluating arithmetic, trig/inverse/hyperbolic trig (`DEG`/`RAD`/`GRAD`), logarithms (`log`, `ln`, `logBase`), roots (`sqrt`, `cbrt`, `nthroot`), factorials (`0!–170!`), combinatorics (`nPr`, `nCr`), and polar/rectangular transforms (`Pol`, `Rec`). |
 | **Tactile Audio & Haptics** | Pre-synthesizes short 28 ms PCM triangle-wave clicks in memory (`AudioTrack.MODE_STATIC`) paired with `VibrationEffect` haptics—zero external audio files or storage access. |
@@ -117,9 +117,8 @@ adb install -r releases/fx991es-app.apk
 1. Tap `MODE` to open the LCD setup screen (`1:COMP  2:STAT  3:EQN / 4:DEG  5:RAD  6:GRAD`) and press `4`, `5`, or `6` to persist the active angle unit.
 2. Press `SHIFT` + `AC` (`OFF`) to power down the LCD to its blank olive-grey substrate; press `ON` anytime to wake and reset the input line.
 
-### 4. Interactive 3D Inspection Flow
-1. Drag horizontally or vertically anywhere on the studio backdrop to tilt the 3D calculator chassis (`±32°` X / `±36°` Y) with real-time dynamic lighting sheen.
-2. Double-tap the studio backdrop to spring smoothly back to the straight-on Front view.
+### 4. Fixed Straight Ergonomic View
+1. The calculator remains locked flat and centered in portrait or browser viewports so rapid touch typing never triggers unwanted tilt or rotation.
 
 ---
 
@@ -127,9 +126,9 @@ adb install -r releases/fx991es-app.apk
 
 ```mermaid
 flowchart LR
-  A[MainActivity<br/>Edge-to-Edge] --> B[CalculatorStudioScreen<br/>3D Drag Stage]
+  A[MainActivity<br/>Edge-to-Edge] --> B[CalculatorStudioScreen<br/>Fixed Center Stage]
   B --> C[CalculatorChassis3D<br/>47 Keys + NaturalLcdDisplay]
-  C -->|KeyCode & Drag Events| D[CalculatorViewModel<br/>StateFlow]
+  C -->|KeyCode Events| D[CalculatorViewModel<br/>StateFlow]
   D -->|Evaluate| E[MathExpressionEngine<br/>Tokenizer & Parser]
   D -->|Feedback| F[TactileAudioEngine<br/>PCM AudioTrack + Vibrator]
   D -->|Persist| G[CalculatorRepository<br/>internal]
