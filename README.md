@@ -13,22 +13,25 @@
 
 <br/>
 
-[![Download Android APK](https://img.shields.io/badge/%E2%AC%87%EF%B8%8F%20Download%20APK-fx991es--app.apk%20(Android%207.0%2B)-16a34a?style=for-the-badge&logo=android&logoColor=white)](releases/fx991es-app.apk?raw=1)
+[![Download Android APK](https://img.shields.io/badge/%E2%AC%87%EF%B8%8F%20Download%20APK-fx991es--app.apk%20%28Android%207.0%2B%29-16a34a?style=for-the-badge&logo=android&logoColor=white)](releases/fx991es-app.apk?raw=1)
+[![Try Live in Studio](https://img.shields.io/badge/%F0%9F%9A%80%20Live%20App%20Preview-Open%20in%20Browser-0284c7?style=for-the-badge&logo=android&logoColor=white)](https://ais-pre-hh2wuy6ww5subqnudfvkms-571614854155.asia-southeast1.run.app)
 
-[📲 **Download & Install Android APK**](releases/fx991es-app.apk?raw=1) · [⚡ Try in 2 Minutes](#-try-it-in-two-minutes) · [🎯 Use Cases](#-use-cases) · [🔄 User Flows](#-user-flows) · [🏗️ Architecture](#%EF%B8%8F-architecture-at-a-glance) · [🔒 Privacy & Security](#-privacy--security-posture) · [🚀 Quick Start](#-quick-start)
+[📲 **Download & Install Android APK**](releases/fx991es-app.apk?raw=1) · [🚀 **Open Live Studio App**](https://ais-pre-hh2wuy6ww5subqnudfvkms-571614854155.asia-southeast1.run.app) · [⚡ Try in 2 Minutes](#-try-it-in-two-minutes) · [🎯 Use Cases](#-use-cases) · [🔄 User Flows](#-user-flows) · [🏗️ Architecture](#%EF%B8%8F-architecture-at-a-glance) · [🔒 Privacy & Security](#-privacy--security-posture) · [🚀 Quick Start](#-quick-start)
 
 </div>
 
 ---
 
-## 📲 Install App (Direct Android APK)
+## 📲 Install & Try App
 
-> **Direct Mobile Download — Install Straight on Your Android Phone**
+> **Direct Android Download & Live Studio App**
 >
-> **[⬇️ Download `fx991es-app.apk` (Signed Android APK · 17 MB)](releases/fx991es-app.apk?raw=1)**
+> - **📲 Download for Android Phone:** **[⬇️ Download `fx991es-app.apk` (Signed Android APK · 17 MB)](releases/fx991es-app.apk?raw=1)** — exact same build running in Studio, ready to install offline on Android.
+> - **🚀 Try the Live Running App:** **[Open `fx991es App` Live Preview](https://ais-pre-hh2wuy6ww5subqnudfvkms-571614854155.asia-southeast1.run.app)** — interact with the exact app running in Studio directly in your browser.
+> - **📦 GitHub Releases (CI/CD):** Tagged releases (`v*`) also attach a signed `fx991es-app.apk` automatically in the repository **Releases** tab via [`.github/workflows/build-apk.yml`](.github/workflows/build-apk.yml).
 
 ### How to install on Android (3 steps)
-1. Tap **[Download `fx991es-app.apk`](releases/fx991es-app.apk?raw=1)** from your mobile browser.
+1. Tap **[Download `fx991es-app.apk`](releases/fx991es-app.apk?raw=1)** on your Android phone (or download `fx991es-app.apk` from the latest GitHub Release).
 2. Open the downloaded `.apk` file from your Downloads notification or file manager.
 3. If prompted, allow **Install unknown apps** for your browser/files app, then tap **Install**.
 
