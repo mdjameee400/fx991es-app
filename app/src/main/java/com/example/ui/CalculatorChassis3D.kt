@@ -38,12 +38,15 @@ import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Shadow
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.PlatformTextStyle
+import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
@@ -372,11 +375,20 @@ private fun MetallicPillButton(
             text = legend,
             fontFamily = SpaceGroteskFontFamily,
             fontWeight = FontWeight.ExtraBold,
-            fontSize = 8.5.sp,
+            fontSize = 9.5.sp,
             color = legendColor,
-            maxLines = 1
+            maxLines = 1,
+            softWrap = false,
+            style = TextStyle(
+                platformStyle = PlatformTextStyle(includeFontPadding = false),
+                shadow = Shadow(
+                    color = Color.Black.copy(alpha = 0.9f),
+                    offset = Offset(0f, 1.5f),
+                    blurRadius = 2.5f
+                )
+            )
         )
-        Spacer(modifier = Modifier.height(3.dp))
+        Spacer(modifier = Modifier.height(4.dp))
         Box(
             modifier = Modifier
                 .offset(y = yOffset)
@@ -419,9 +431,10 @@ private fun ReplayPad(
             text = "REPLAY",
             fontFamily = SpaceGroteskFontFamily,
             fontWeight = FontWeight.ExtraBold,
-            fontSize = 7.5.sp,
+            fontSize = 8.5.sp,
             letterSpacing = 0.4.sp,
-            color = ReplayInk
+            color = ReplayInk,
+            style = TextStyle(platformStyle = PlatformTextStyle(includeFontPadding = false))
         )
 
         ReplayDirButton("▲", "Up", Alignment.TopCenter, Modifier.padding(top = 1.dp), "key_up") { onKeyPress(KeyCode.UP) }
@@ -502,7 +515,7 @@ private fun ScientificMatrix(
         )
     }
 
-    Column(verticalArrangement = Arrangement.spacedBy(5.dp)) {
+    Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
         rows.forEach { row ->
             Row(
                 modifier = Modifier.fillMaxWidth(),
@@ -603,12 +616,29 @@ private fun CalculatorKeySlot(
     }
 
     val keyFontSize = when {
-        spec.style == KeyVisualStyle.SCIENTIFIC -> 10.5.sp
-        spec.style == KeyVisualStyle.ACTION_GREEN -> 13.sp
-        spec.compactText -> 12.sp
-        spec.style == KeyVisualStyle.OPERATOR -> 17.sp
-        else -> 16.sp
+        spec.style == KeyVisualStyle.SCIENTIFIC -> 11.sp
+        spec.style == KeyVisualStyle.ACTION_GREEN -> 13.5.sp
+        spec.compactText -> 12.5.sp
+        spec.style == KeyVisualStyle.OPERATOR -> 17.5.sp
+        else -> 16.5.sp
     }
+
+    val hasBothLegends = spec.goldLegend != null && spec.pinkLegend != null
+    val legendFontSize = when {
+        spec.style == KeyVisualStyle.SCIENTIFIC && hasBothLegends -> 8.2.sp
+        spec.style == KeyVisualStyle.SCIENTIFIC -> 9.2.sp
+        hasBothLegends -> 9.0.sp
+        else -> 9.8.sp
+    }
+    val legendStyle = TextStyle(
+        platformStyle = PlatformTextStyle(includeFontPadding = false),
+        letterSpacing = if (hasBothLegends) (-0.2).sp else 0.1.sp,
+        shadow = Shadow(
+            color = Color.Black.copy(alpha = 0.92f),
+            offset = Offset(0f, 1.5f),
+            blurRadius = 2.5f
+        )
+    )
 
     val shape = RoundedCornerShape(topStart = 5.dp, topEnd = 5.dp, bottomStart = 8.dp, bottomEnd = 8.dp)
 
@@ -619,24 +649,26 @@ private fun CalculatorKeySlot(
         Row(
             modifier = Modifier
                 .fillMaxWidth()
-                .height(12.dp)
+                .height(15.dp)
                 .padding(horizontal = 1.dp),
-            horizontalArrangement = if (spec.goldLegend != null && spec.pinkLegend != null) {
+            horizontalArrangement = if (hasBothLegends) {
                 Arrangement.SpaceBetween
             } else {
                 Arrangement.Center
             },
-            verticalAlignment = Alignment.Bottom
+            verticalAlignment = Alignment.CenterVertically
         ) {
             if (spec.goldLegend != null) {
                 Text(
                     text = spec.goldLegend,
                     fontFamily = SpaceGroteskFontFamily,
                     fontWeight = FontWeight.ExtraBold,
-                    fontSize = 7.5.sp,
+                    fontSize = legendFontSize,
                     color = ShiftGold,
                     maxLines = 1,
-                    overflow = TextOverflow.Clip
+                    softWrap = false,
+                    overflow = TextOverflow.Visible,
+                    style = legendStyle
                 )
             }
             if (spec.pinkLegend != null) {
@@ -644,15 +676,17 @@ private fun CalculatorKeySlot(
                     text = spec.pinkLegend,
                     fontFamily = SpaceGroteskFontFamily,
                     fontWeight = FontWeight.ExtraBold,
-                    fontSize = 7.5.sp,
+                    fontSize = legendFontSize,
                     color = AlphaPink,
                     maxLines = 1,
-                    overflow = TextOverflow.Clip
+                    softWrap = false,
+                    overflow = TextOverflow.Visible,
+                    style = legendStyle
                 )
             }
         }
 
-        Spacer(modifier = Modifier.height(2.dp))
+        Spacer(modifier = Modifier.height(2.5.dp))
 
         Box(
             modifier = Modifier
@@ -694,7 +728,8 @@ private fun CalculatorKeySlot(
                 color = Color.White,
                 textAlign = TextAlign.Center,
                 maxLines = 1,
-                softWrap = false
+                softWrap = false,
+                style = TextStyle(platformStyle = PlatformTextStyle(includeFontPadding = false))
             )
         }
     }
