@@ -172,6 +172,8 @@ flowchart LR
 ```text
 .
 ├── README.md
+├── index.html                          # Static 3D Web interface for Vercel preview
+├── vercel.json                         # Zero-build static output & APK route config
 ├── releases/
 │   └── fx991es-app.apk                 # Ready-to-install signed Android APK
 ├── docs/
