@@ -1,0 +1,6 @@
+{
+  "name": "SciCalc 3D",
+  "description": "Private offline 3D scientific calculator with Natural-V.P.A.M. textbook display and full symbolic math engine.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
