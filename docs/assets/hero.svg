@@ -78,8 +78,8 @@
     <text x="32" y="18.5" fill="#86EFAC" font-size="11.5" class="mono-text">100% OFFLINE • ZERO NETWORK</text>
 
     <!-- Main Title -->
-    <text x="0" y="92" fill="#F8FAFC" font-size="56" letter-spacing="-1.2" class="title-text">
-      SciCalc <tspan fill="#38BDF8">3D</tspan>
+    <text x="0" y="92" fill="#F8FAFC" font-size="52" letter-spacing="-1.2" class="title-text">
+      fx991es <tspan fill="#38BDF8">App</tspan>
     </text>
     <text x="2" y="128" fill="#BAE6FD" font-size="17" font-style="italic" font-weight="700" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif">
       CASIO fx-991ES PLUS (2nd Edition) • NATURAL-V.P.A.M.

@@ -22,6 +22,6 @@ dependencyResolutionManagement {
   }
 }
 
-rootProject.name = "SciCalc 3D"
+rootProject.name = "fx991es App"
 
 include(":app")

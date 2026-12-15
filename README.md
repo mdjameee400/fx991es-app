@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="docs/assets/hero.svg" alt="SciCalc 3D: Private Offline Casio fx-991ES PLUS 2nd Edition 3D Scientific Calculator for Android" width="100%"/>
+<img src="docs/assets/hero.svg" alt="fx991es App: Private Offline Casio fx-991ES PLUS 2nd Edition 3D Scientific Calculator for Android" width="100%"/>
 
 **Every equation solved. Every key private. Zero bytes leave your device.**
 
@@ -20,7 +20,7 @@
 ## 📲 Install App
 
 > **Direct Install & Preview Links**
-> - **Android Streaming Preview / Live Build:** [Launch SciCalc 3D in Browser Emulator](https://ais-pre-hh2wuy6ww5subqnudfvkms-571614854155.asia-southeast1.run.app)
+> - **Android Streaming Preview / Live Build:** [Launch fx991es App in Browser Emulator](https://ais-pre-hh2wuy6ww5subqnudfvkms-571614854155.asia-southeast1.run.app)
 > - **Install via APK (from GitHub Releases or AI Studio Export):** Download the signed `app-release.apk` (or generate via AI Studio **Settings → Build APK**) and install directly on Android 7.0+ (`minSdk 24`).
 > - **Install directly from source via USB/ADB:**
 >   ```bash
@@ -49,9 +49,9 @@
 
 ## 🔭 Overview
 
-**SciCalc 3D** is a native Kotlin & Jetpack Compose scientific calculator inspired by the **Casio fx-991ES PLUS (2nd Edition)**. Instead of wrapping a WebView or requesting internet access, every subsystem—from the 3D sculpted hardware chassis and Natural Textbook Canvas LCD to the recursive-descent math engine, synthesized PCM click audio, and Room SQLite history store—runs privately inside the Android app process.
+**fx991es App** is a native Kotlin & Jetpack Compose scientific calculator inspired by the **Casio fx-991ES PLUS (2nd Edition)**. Instead of wrapping a WebView or requesting internet access, every subsystem—from the 3D sculpted hardware chassis and Natural Textbook Canvas LCD to the recursive-descent math engine, synthesized PCM click audio, and Room SQLite history store—runs privately inside the Android app process.
 
-| Engineering Need | How SciCalc 3D Solves It |
+| Engineering Need | How fx991es App Solves It |
 | --- | --- |
 | **Natural textbook readability** | Custom high-DPI `Canvas` LCD renderer draws stacked fractions, radical hooks (`√`), superscripts, and omits redundant `/1` denominators. |
 | **Real hardware ergonomics** | Clean full-screen 3D chassis with tactile depression animations, `AudioTrack` triangle-wave clicks, and `VibrationEffect` haptics. |
@@ -59,7 +59,7 @@
 | **Strict data privacy** | No `INTERNET` permission, no WebView, `android:allowBackup="false"`, `internal` class visibility, and `SecureRandom` for `Ran#`. |
 
 <div align="center">
-<img src="docs/assets/product-flow.svg" alt="SciCalc 3D on-device private calculation and persistence flow" width="100%"/>
+<img src="docs/assets/product-flow.svg" alt="fx991es App on-device private calculation and persistence flow" width="100%"/>
 </div>
 
 ---
