@@ -11,22 +11,31 @@
 ![Audio](https://img.shields.io/badge/Feedback-Haptic%20%2B%20PCM%20Click-38bdf8)
 ![Security](https://img.shields.io/badge/Privacy-allowBackup%3Dfalse-f59e0b)
 
-[📲 **Install App (Android APK)**](#-install-app) · [⚡ Try in 2 Minutes](#-try-it-in-two-minutes) · [🎯 Use Cases](#-use-cases) · [🔄 User Flows](#-user-flows) · [🏗️ Architecture](#%EF%B8%8F-architecture-at-a-glance) · [🔒 Privacy & Security](#-privacy--security-posture) · [🚀 Quick Start](#-quick-start)
+<br/>
+
+[![Download Android APK](https://img.shields.io/badge/%E2%AC%87%EF%B8%8F%20Download%20APK-fx991es--app.apk%20(Android%207.0%2B)-16a34a?style=for-the-badge&logo=android&logoColor=white)](releases/fx991es-app.apk?raw=1)
+
+[📲 **Download & Install Android APK**](releases/fx991es-app.apk?raw=1) · [⚡ Try in 2 Minutes](#-try-it-in-two-minutes) · [🎯 Use Cases](#-use-cases) · [🔄 User Flows](#-user-flows) · [🏗️ Architecture](#%EF%B8%8F-architecture-at-a-glance) · [🔒 Privacy & Security](#-privacy--security-posture) · [🚀 Quick Start](#-quick-start)
 
 </div>
 
 ---
 
-## 📲 Install App
+## 📲 Install App (Direct Android APK)
 
-> **Direct Install & Build Options (Android 7.0+ / API 24–36)**
-> 1. **Download & Install APK on Phone:** Export or generate the signed APK via AI Studio (**Settings → Generate APK**) or build locally with `./gradlew assembleDebug`, copy `app/build/outputs/apk/debug/app-debug.apk` to your Android phone, tap to open, and allow **Install unknown apps** if prompted.
-> 2. **Live Streaming Preview:** [Open fx991es App Preview](https://ais-pre-hh2wuy6ww5subqnudfvkms-571614854155.asia-southeast1.run.app)
-> 3. **Direct USB / ADB Install:**
->    ```bash
->    ./gradlew assembleDebug
->    adb install -r app/build/outputs/apk/debug/app-debug.apk
->    ```
+> **Direct Mobile Download — Install Straight on Your Android Phone**
+>
+> **[⬇️ Download `fx991es-app.apk` (Signed Android APK · 17 MB)](releases/fx991es-app.apk?raw=1)**
+
+### How to install on Android (3 steps)
+1. Tap **[Download `fx991es-app.apk`](releases/fx991es-app.apk?raw=1)** from your mobile browser.
+2. Open the downloaded `.apk` file from your Downloads notification or file manager.
+3. If prompted, allow **Install unknown apps** for your browser/files app, then tap **Install**.
+
+*Optional USB / ADB install from computer:*
+```bash
+adb install -r releases/fx991es-app.apk
+```
 
 | Requirement | Details |
 | --- | --- |
